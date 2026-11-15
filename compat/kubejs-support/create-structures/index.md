@@ -36,11 +36,12 @@ MMEvents.createStructures(event => {
     .maxParallelRecipes(-1)
     .layout(l => {
       l.layer(['AAA', 'ACA', 'AAA'])
-      l.key('A', { block: 'minecraft:bricks' })
+      l.key('A', { block: 'minecraft:bricks', allowHelper: true })
       l.key('C', { block: 'mm:my_controller' })
       l.key('I', { port: 'mm:my_item_port', input: true })
       l.key('O', { portType: 'mm:item', input: false, minTier: 1, maxTier: 1 })
       l.portsAnywhere(false)
+      l.maxHelpers(2)
     })
     .geoModel({ model: 'mypack:geo/core.geo.json', texture: 'mypack:textures/block/core.png' })
 })
@@ -53,8 +54,11 @@ MMEvents.createStructures(event => {
 | `controllerId(id)` | Full generated controller id, for example `mm:coke_oven`. Can be called more than once. |
 | `maxParallelRecipes(int)` | Optional structure-level cap. `-1` means no structure override. |
 | `geoModel(value)` | Optional GeckoLib model object for this structure, or `'none'` to suppress the controller model. |
-| `layout(builder => ...)` | Layout builder containing `layer`, `key`, and `portsAnywhere`. |
+| `layout(builder => ...)` | Layout builder containing `layer`, `key`, `portsAnywhere`, and `maxHelpers`. |
+| `layout.maxHelpers(int)` | Maximum Input Gateway or Pattern Port blocks that may replace allowed non-port structure keys. `-1` means no limit. |
 
 `layer(...)` is added to the builder in a way that preserves top/bottom ordering after build. When in doubt, verify in-game with JEI/blueprint/debug output.
+
+Set `allowHelper: true` on an eligible key object to permit a gateway or Pattern Port to stand in for that block. See [Structure Requirements](../../../current/structures/structure-requirements/) for the JSON field and operator override behavior.
 
 See [GeckoLib Machine Models](../../../current/geckolib-models/) for model fields and asset paths.

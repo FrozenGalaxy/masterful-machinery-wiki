@@ -171,11 +171,12 @@ Example:
   "controllerIds": "mm:coke_oven",
   "portsAnywhere": false,
   "maxParallelRecipes": -1,
+  "maxHelpers": 2,
   "layout": [
     ["AAA", "ACA", "AAA"]
   ],
   "key": {
-    "A": { "block": "minecraft:bricks" },
+    "A": { "block": "minecraft:bricks", "allowHelper": true },
     "C": { "block": "mm:coke_oven" }
   }
 }
@@ -189,6 +190,7 @@ Example:
 | `key` | object | yes | Character-to-piece definitions. |
 | `portsAnywhere` | boolean | no | Lets normal port and portType pieces match any of the candidate port positions in the layout. |
 | `maxParallelRecipes` | integer | no | Per-structure override. `-1` means unspecified/fallback; non-negative values clamp up to `100`. Global common config is separate and is ranged `1..100`. |
+| `maxHelpers` | integer | no | Maximum Input Gateway or Pattern Port blocks allowed to replace structure keys. `-1` means no limit; `0` disables helpers. |
 | `stateLists` | object | no | Defines named lists of block states used by `stateList` pieces. |
 | `geoModel` | object or string | no | Structure-specific GeckoLib model config, or `"none"` to disable the controller model. |
 
@@ -208,6 +210,9 @@ A key entry is identified by the field it contains:
 | `portType` | Require any port of a type. Optional `input`, `minTier`, `maxTier`, `anywhere`. |
 | `stateList` | Require one of the named block states from `stateLists`. Optional `nameTranslationKey`. |
 | `properties` | Modifier array for blockstate properties, used together with a base piece. |
+| `allowHelper` | Optional boolean; on a non-port key, allows an Input Gateway or Pattern Port to stand in for that structure block. Defaults to `false`. |
+
+Helpers never replace port requirements. Operators can override the allowed key characters and `maxHelpers` per structure in the Structure Builder's **Categories (Admin)** tab; a saved rule replaces these data-pack values. See [Structure Requirements](../current/structures/structure-requirements/) for placement details.
 
 
 For exact port matching, use the base port id plus the `input` flag:

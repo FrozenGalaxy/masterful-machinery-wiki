@@ -92,3 +92,22 @@ Define reusable alternatives under the structure root's `stateLists` object. Eac
 ```
 
 `nameTranslationKey` is optional and changes the displayed name for the state-list requirement. The recognized state names can be used by state-aware integrations and tools.
+
+## Input Gateway and Pattern Port helpers
+
+An Input Gateway or Pattern Port can stand in for a non-port structure key when that key sets `allowHelper` to `true`. The default is `false`; port requirements can never be replaced by helpers.
+
+```json
+{
+  "maxHelpers": 2,
+  "layout": [["AAA", "ACA", "AAA"]],
+  "key": {
+    "A": { "block": "minecraft:bricks", "allowHelper": true },
+    "C": { "block": "mm:my_controller" }
+  }
+}
+```
+
+`maxHelpers` limits how many helper blocks may replace structure blocks at once. It defaults to `-1` (no limit); `0` disallows helpers even when a key allows them. See [Ports](../../ports/) for where the gateway and Pattern Port can be placed.
+
+Operators can override the allowed key characters and helper limit per structure in the Structure Builder's **Categories (Admin)** tab. A saved admin rule replaces that structure's JSON or KubeJS helper settings; use **Reset** to return to the structure settings.

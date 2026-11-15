@@ -38,6 +38,9 @@ maxParallelRecipes = 5
 # Show the max parallel-processing line in JEI structure view.
 showJeiMaxParallel = true
 
+# Repeat a flex recipe's JEI input slot once per possible kind (up to 9).
+showJeiFlexInputCopies = true
+
 [flex]
 costScaling = "LINEAR"
 costTable = ["1=1"]

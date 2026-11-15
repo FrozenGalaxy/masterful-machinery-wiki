@@ -17,6 +17,6 @@ The CurseForge page is the official public mod page. The GitHub release link bel
 
 ## Version documented
 
-This wiki targets **Minecraft 1.20.1 Forge** and the latest version of the Mod.
+This wiki targets **Minecraft 1.20.1 Forge** and checks feature behavior against upstream release **0.1.36.4**.
 
 If a newer release changes JSON formats, port fields, KubeJS event names, or generated block behavior, prefer the newer release notes and source code over older examples.

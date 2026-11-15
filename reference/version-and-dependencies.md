@@ -7,11 +7,11 @@ title: "Version and Dependencies"
 
 Values below were read from the upstream source.
 
-The feature documentation was checked against upstream source commit `9f4e2e1`, including release `0.1.35.8`. This release fixes JEI recipe and structure sync on dedicated servers and after datapack reloads. The documented features also include flex recipes and count-scaled outputs, optional GeckoLib machine models, and output priority for more port types.
+The feature documentation was checked against upstream source commit `3129e01c`, release `0.1.36.4`. Since the wiki's previous `0.1.35.8` source pin, the reviewed releases include flex display and cost fixes, the energy overflow fix, per-player GeckoLib animation controls, the final `max_types` JEI display, the Structure Builder gallery path migration, safer recipe pauses and output preflight, persistent output priorities, the AE2 Pattern Port, server performance optimizations, controller blocker reasons, disabled Mystical Agriculture seeds in JEI, Structure Builder helper rules, and the dismantle key's new `F` default. Release `0.1.36.4` also fixes shader-pack structure previews and refreshes the bundled Crazy AE2/Insane AE2 structure files.
 
 | Property | Value |
 |---|---|
-| `mod_version` | `3-1.20.1-0.1.35.8` |
+| `mod_version` | `3-1.20.1-0.1.36.4` |
 | `mc_version` | `1.20.1` |
 | `jei_version` | `15.49.0.188` |
 | `mekanism_version` | `1.20.1-10.4.16.80` |
@@ -29,7 +29,7 @@ The release build also compiles against GeckoLib `4.8.4`; GeckoLib remains optio
 * Main mod id: `mm`.
 * Minecraft target: `1.20.1`.
 * Loader target: Forge.
-* JEI, Jade, KubeJS, Create, Mekanism, PneumaticCraft, Botania, GeckoLib, and Mystical Agriculture integration code is present in the source. Optional integrations activate only when their companion mod is loaded.
+* JEI, Jade, Applied Energistics 2, Applied Mekanistics, KubeJS, Create, Mekanism, PneumaticCraft, Botania, GeckoLib, and Mystical Agriculture integration code is present in the source. Optional integrations activate only when their companion mod is loaded; AE2 is required for the Pattern Port.
 
 
 ## Project links

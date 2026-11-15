@@ -44,6 +44,10 @@ Add `geoModel` to a controller JSON in `config/mm/controllers/`:
 
 Only rendered states are formed and idle, and formed and working. The `idle` and `working` animations loop; a missing animation name leaves the model still for that state.
 
+## Player animation control
+
+When a controller has a model, its screen lets each player cycle that model through **On**, **Off** (rest pose), and **Hidden**. The choice is saved per player for that controller. If the model has no animations, the choices are **On** and **Hidden**; controllers without a model do not show this setting.
+
 ## Structure-specific model
 
 A structure-level `geoModel` replaces the controller model for that structure. Setting it to the string `"none"` disables the model for that structure, even if its controller defines one:

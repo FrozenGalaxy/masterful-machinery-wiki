@@ -29,7 +29,7 @@ Server setting `tool.buildMode` selects `SEQUENTIAL` (default), `LAYER_BY_LAYER`
 
 ## Complete or dismantle a machine
 
-Right-click an incomplete MM controller with the tool to finish its selected structure, like the controller's Assemble action. To dismantle a formed MM machine, hold the rebindable **V** key, or **Shift+right-click twice** to confirm. Returned blocks go to tool storage, then the player's inventory, then the ground. Normal block-breaking drops and protection checks apply. Dismantling is available for recognized builder structures too; it requires a complete matching structure and does not require an MM controller.
+Right-click an incomplete MM controller with the tool to finish its selected structure, like the controller's Assemble action. To dismantle a formed MM machine, hold the rebindable **F** key (the default), or **Shift+right-click twice** to confirm. With the default binding, off-hand swapping is suppressed while you hold the tool so F can dismantle. Returned blocks go to tool storage, then the player's inventory, then the ground. Normal block-breaking drops and protection checks apply. Dismantling is available for recognized builder structures too; it requires a complete matching structure and does not require an MM controller.
 
 ## Energy and materials
 
@@ -41,9 +41,9 @@ Shift+right-click an AE2 network block, including a Wireless Access Point, to bi
 
 ## Other mods' multiblocks
 
-The gallery can load vanilla structure `.nbt` files from datapack paths `data/<namespace>/mm_builder_structures/`, with legacy support for `mbtool_structures/` and `spatial_structures/`. Structures with unavailable blocks are skipped. These structures have no controller or port-tier selection, and block-entity data is ignored; a structure containing blocks with no placeable item cannot be built. The gallery refreshes on login and `/reload`.
+The gallery loads `.nbt` structures from `data/<namespace>/structure_builder/structures/`; MM's bundled templates use `data/mm/structure_builder/structures/`. Older `mm_builder_structures/`, `mbtool_structures/`, and `spatial_structures/` folders are no longer read, so move existing files into the new folder. Structures with unavailable blocks are skipped. These structures have no controller or port-tier selection, and block-entity data is ignored; a structure containing blocks with no placeable item cannot be built. The gallery refreshes on login and `/reload`.
 
-Operators can create and manage gallery categories in the **Categories (Admin)** tab. Assign a selected structure with the category controls; assignments persist across restarts and datapack reloads.
+Operators (permission level 2) can create and manage gallery categories in the **Categories (Admin)** tab. Assign a selected structure with the category controls; assignments persist across restarts and datapack reloads. The same tab lets operators choose which structure keys may be replaced by Input Gateways or Pattern Ports and set the per-structure limit. These world-level rules replace the structure's JSON or KubeJS settings; **Reset** restores the structure settings. See [Structure Requirements](../structures/structure-requirements/) for the data-pack fields.
 
 KubeJS can modify the non-MM gallery on the server:
 

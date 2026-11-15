@@ -14,6 +14,9 @@ debugTool = true
 # Splits JEI recipe categories by the structure they belong to.
 splitRecipesJei = true
 
+# Shows a flex recipe input slot once per kind it can take in one run.
+showJeiFlexInputCopies = true
+
 # Default value for port auto-extraction when a port supports it and does not override it.
 portsAutoExtractByDefault = false
 portAutoIOInterval = 10
@@ -30,6 +33,7 @@ costTable = ["1=1"]
 |---|---:|---|
 | `debugTool` | `true` | Enables the MM debug tool item. Disable it on servers where players should not use it. |
 | `splitRecipesJei` | `true` | When enabled, JEI recipe categories are split by structure instead of being merged into one category. |
+| `showJeiFlexInputCopies` | `true` | In JEI, repeats a flex recipe's input slot up to its `max_types` (maximum 9), so the number of kinds per run is visible. |
 | `portsAutoExtractByDefault` | `false` | Default auto-push value for ports that can automatically extract into nearby storage. |
 | `portAutoIOInterval` | `10` | Ticks between enabled per-side port transfers. Range `1..200`. |
 | `assemblyBlocksPerTick` | `2` | Blocks placed per tick by the controller Assemble action. Range `1..64`. |

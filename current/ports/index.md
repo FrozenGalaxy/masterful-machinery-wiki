@@ -21,13 +21,29 @@ Fluid and Mekanism chemical port screens also have **Lock** and **Dump** control
 
 ## Output priority
 
-Use the [Priority Setter](../../reference/items-and-commands.html#priority-setter) to assign an output priority from `0` to `10`. Recipe outputs try higher-priority ports first for items, fluids, energy, and Mekanism chemicals; equal-priority recipe destinations use a deterministic order. Output ports with auto-push also serve adjacent Masterful Machinery input ports in descending priority order. Priority `0` is the default.
+Use the [Priority Setter](../../reference/items-and-commands.html#priority-setter) to assign an output priority from `0` to `10`. Recipe outputs try higher-priority ports first for items, fluids, energy, and Mekanism chemicals; equal-priority recipe destinations use a deterministic order. Output ports with auto-push also serve adjacent Masterful Machinery input ports in descending priority order. Priorities persist across restarts and appear in Jade for output ports. Priority `0` is the default.
 
 ## Input Gateway
 
-The Input Gateway is a convenience block that routes received items, fluids, FE, and—when Mekanism is installed—gas, infusion, pigment, and slurry to the machine's matching input ports. It stores no contents of its own. It can occupy a casing or glass position in a structure, or sit beside an input port. The gateway exposes a read-only view of the linked machine's inputs for integrations such as AE2 pattern providers.
+The Input Gateway is a convenience block that routes received items, fluids, FE, and—when Mekanism is installed—gas, infusion, pigment, and slurry to the machine's matching input ports. It stores no contents of its own. It can occupy an allowed non-port position in a structure, or sit beside an input port. Its read-only input view does not execute AE2 patterns; use a Pattern Port for that.
 
 See [Items and Commands](../../reference/items-and-commands.html#input-gateway) for usage notes.
+
+## AE2 Pattern Port
+
+The Pattern Port (`mm:pattern_port`) exposes a formed machine as an AE2 crafting machine for an adjacent Pattern Provider. Place it in an allowed helper position in the structure or next to one of the machine's input ports. It requires Applied Energistics 2. Its shaped recipe uses 7 iron ingots, 2 engineering processors, and 1 Pattern Provider:
+
+```text
+I E I
+I P I
+I I I
+```
+
+Here `I` is an iron ingot, `E` an engineering processor, and `P` an AE2 Pattern Provider.
+
+Patterns must match the fixed recipe's carried inputs exactly, including item NBT, fluid or chemical types, and amounts. The pattern's primary output must be one of the recipe's guaranteed outputs (`chance: 1`); flex recipes are not supported. If several recipes match, MM chooses the one needing the fewest additional inputs from machine ports, then the smallest recipe ID. Recipe inputs that the pattern does not carry, such as energy, must still be available from the machine's ports, and normal conditions, redstone, and parallel limits still apply.
+
+Pattern inputs are held in a separate buffer for each run. Outputs AE2 can store return to the provider; other outputs go to the machine's output ports or wait in the run buffer until they fit. Pattern runs pause with the machine and survive chunk or world reloads. Jade reports why a push was refused. Mekanism and Applied Mekanistics are optional integrations for chemical inputs.
 
 ## AE2 Storage Bus
 

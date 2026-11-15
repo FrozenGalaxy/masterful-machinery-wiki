@@ -15,9 +15,15 @@ Controllers are the machine brains. A placed controller checks the blocks around
 4. Once formed, it checks matching process recipes.
 5. A recipe can run when all inputs exist, all outputs have room, and all conditions pass.
 
-The controller GUI reports whether a structure is formed and which structure was detected. When any part of a structure is in an unloaded chunk, the machine waits without forcing that chunk to load. Port storage is refreshed when the machine's chunks become available again, so running recipes can continue with their saved progress.
+The controller GUI reports whether a structure is formed and which structure was detected. When any part of a structure is in an unloaded chunk, the machine waits without forcing that chunk to load. Port storage is refreshed when the machine's chunks become available again, so running recipes can continue with their saved progress. A temporary structure break pauses running recipes instead of discarding them; they resume when the machine reforms, except recipes that no longer match the new structure. Breaking the controller still loses its running recipes.
+
+For outputs that support simulation, MM checks the recipe's outputs together before it starts or finishes. Per-tick outputs wait for room instead of being discarded.
 
 The GUI also shows machine state, current recipe and progress, structure tier, and parallel limits. Its port-list page shows each connected port and its contents. On wide screens the controller can use a larger layout; the client preference is saved locally. The recipe display rotates through long input/output lists, opens matching JEI recipes on click, and supports a per-controller working-sound mute.
+
+## Recipe status reasons
+
+When a formed machine is idle, the controller screen explains why the blocked recipe with the most inputs already present cannot start; ties favor the recipe closest to running. Reasons include **Missing input**, **Not enough energy**, **Output doesn't fit**, and **Condition not met**. The detail line shows the missing resource or failed condition. Hover the reason to see up to five other blocked recipes; Jade shows the primary reason in one line. A running recipe also shows when it is waiting for output space or a condition to become true.
 
 ## Creating a controller
 
@@ -83,7 +89,7 @@ Controllers normally scan matching recipes in their existing order. For machines
 | `avoid_same_recipe` | Prefer not to start the exact same recipe twice in a row when another runnable recipe exists. |
 | `round_robin_input_item` | Prefer the least-recently-used consumed item input among currently runnable recipes. Useful for machines where gravel/sand/dust-style inputs should be kept balanced. |
 
-`round_robin_input_item` falls back to any runnable recipe if only one input type is available, so it should not stall a machine just because the next preferred input is missing.
+`round_robin_input_item` falls back to any runnable recipe if only one input type is available, so it should not stall a machine just because the next preferred input is missing. It also rotates selected kinds inside flex recipes; see [Flex Recipes](../process-recipes/flex-recipes/) for how reusable inputs and `max_types` behave.
 
 ## Redstone control and comparator output
 

@@ -62,7 +62,7 @@ becomes:
 mypack:coke_oven/charcoal
 ```
 
-Structure Builder gallery structures from datapacks use `data/<namespace>/mm_builder_structures/**/*.nbt` (with legacy `mbtool_structures` and `spatial_structures` paths also recognized).
+Structure Builder gallery structures use `data/<namespace>/structure_builder/structures/**/*.nbt`, including bundled templates under `data/mm/structure_builder/structures/`. The older `mm_builder_structures`, `mbtool_structures`, and `spatial_structures` paths are no longer read; move existing files into the new folder.
 
 ## KubeJS alternative
 

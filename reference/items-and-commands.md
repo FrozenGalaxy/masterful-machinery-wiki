@@ -15,6 +15,7 @@ title: "Items and Commands"
 | Multiblock Saver | Marks two corners and writes captured structure files. |
 | Structure Builder | Selects, previews, builds, completes, or dismantles multiblock structures. |
 | Input Gateway | Routes resources to the input ports of a nearby or formed machine. |
+| Pattern Port | Lets an AE2 Pattern Provider start recipes on a formed machine. |
 | Machine Wrench | Provides machine-link information and unlinking controls. |
 | Machine Network Linker | Links a machine to its owner/team and an AE2 network. |
 
@@ -29,15 +30,19 @@ Blueprint stacks are named after their target structure when the structure name 
 * Sneak + right-click an output port: applies the stored priority to that output port.
 * Input ports reject priority application.
 
-Recipe output distribution tries higher-priority ports first for items, fluids, energy, and Mekanism chemicals. When priorities tie, destinations are processed in a deterministic order. Output ports that auto-push to adjacent MM input ports also serve higher-priority neighbors first. Priority `0` is the default.
+Recipe output distribution tries higher-priority ports first for items, fluids, energy, and Mekanism chemicals. When priorities tie, destinations are processed in a deterministic order. Output ports that auto-push to adjacent MM input ports also serve higher-priority neighbors first. Priorities persist across restarts and appear in Jade for output ports. Priority `0` is the default.
 
 ## Input Gateway
 
 The Input Gateway is `mm:input_gateway`. It has no inventory of its own; it forwards items, fluids, FE, and supported Mekanism chemicals to the machine's input ports. See [Ports](../current/ports/) for placement and supported resource types.
 
+## Pattern Port
+
+The Pattern Port is `mm:pattern_port`. It connects an AE2 Pattern Provider to a formed machine and starts matching fixed recipes from pushed patterns. Place it in an allowed structure helper position or next to an input port. It requires AE2; flex recipes are not supported. See [Ports](../current/ports/#ae2-pattern-port) for pattern matching and output behavior.
+
 ## Structure Builder
 
-The Structure Builder is `mm:structure_builder`. Shift+use opens its gallery and settings. Right-click previews/builds; Shift+right-click twice or hold the rebindable dismantle key to dismantle. Press the rebindable anchor key (G by default) to save/release a remote placement target. See [Structure Builder](../current/structure-builder/) for placement, ME integration, energy, and supported `.nbt` structures.
+The Structure Builder is `mm:structure_builder`. Shift+use opens its gallery and settings. Right-click previews/builds; Shift+right-click twice or hold the rebindable dismantle key (F by default) to dismantle. Press the rebindable anchor key (G by default) to save/release a remote placement target. See [Structure Builder](../current/structure-builder/) for placement, ME integration, energy, and supported `.nbt` structures.
 
 ## Network Linker and Machine Wrench
 

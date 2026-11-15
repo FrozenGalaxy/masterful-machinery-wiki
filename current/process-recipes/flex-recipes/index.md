@@ -145,9 +145,11 @@ Scaled input amounts are rounded up to whole resource units.
 
 Before a run starts, MM checks the combined outputs for each selected kind against the output ports. Kinds whose results do not fit are left for a later run; other kinds can still start.
 
+With the controller's `round_robin_input_item` selection mode, flex inputs also rotate through their selected item kinds. This includes reusable inputs with `chance: 0` and `max_types`; only kinds in a successfully started run advance, and the selection history is saved across reloads. `max_types` does not multiply the controller's parallel recipe limit.
+
 ## Mystical Agriculture support
 
-When Mystical Agriculture is installed, flex recipes can use `{ma:essence}` and `{ma:crux}` templates to resolve a seed's actual essence and crux, even when item names do not follow a common pattern. Crops disabled in Mystical Agriculture's config are skipped. `min_tier` and `max_tier` filter by the crop's inclusive tier range. Mystical Agriculture is optional; these tokens require it.
+When Mystical Agriculture is installed, flex recipes can use `{ma:essence}` and `{ma:crux}` templates to resolve a seed's actual essence and crux, even when item names do not follow a common pattern. Seeds for crops disabled in Mystical Agriculture's config can still be used; the recipe's input tag and `exclude` list decide which items it accepts. `min_tier` and `max_tier` filter by the crop's inclusive tier range. Mystical Agriculture is optional; these tokens and tier filters require it.
 
 ## KubeJS
 
@@ -181,4 +183,4 @@ The event exposes `recipeId`, `from`, `input`, and the template `output`. `setOu
 
 ## JEI
 
-JEI lists accepted item kinds for flex recipes and links each input kind to its corresponding output while cycling through the list. Mystical Agriculture kinds are grouped by crop tier. A slot list is split into pages when it exceeds 100 ingredients. The machine still runs one recipe with the selected kinds together.
+JEI lists accepted item kinds for flex recipes and links each input kind to its corresponding output while cycling through the list. Mystical Agriculture kinds, including seeds of disabled crops, are grouped by crop tier. With `max_types`, JEI can repeat the input slot up to 9 times using the same example kind; matching and output slots are not repeated. Set `showJeiFlexInputCopies = false` in `mm-common.toml` to show one input slot. A slot list is split into pages when it exceeds 100 ingredients. The machine still runs one recipe with the selected kinds together.

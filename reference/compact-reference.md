@@ -35,10 +35,10 @@ Dense one-page reference for Masterful Machinery on **Minecraft 1.20.1 Forge**. 
 <datapack>/pack.mcmeta
 <datapack>/data/<namespace>/mm/structures/<path>.json  # structure id <namespace>:<path>
 <datapack>/data/<namespace>/mm/processes/<path>.json   # recipe id <namespace>:<path>
-<datapack>/data/<namespace>/mm_builder_structures/<path>.nbt  # Structure Builder gallery
+<datapack>/data/<namespace>/structure_builder/structures/<path>.nbt  # Structure Builder gallery
 ```
 
-The builder also recognizes legacy `mbtool_structures/` and `spatial_structures/` NBT paths. `working_effects.json` lives at `config/mm/working_effects.json`, beside the generated-definition folders.
+The builder no longer reads the old `mm_builder_structures/`, `mbtool_structures/`, or `spatial_structures/` NBT paths; move those files to `structure_builder/structures/`. `working_effects.json` lives at `config/mm/working_effects.json`, beside the generated-definition folders.
 
 Example ids:
 
@@ -63,6 +63,7 @@ assemblyBlocksPerTick = 2               # controller Assemble placement speed, 1
 parallelProcessingDefault = false      # global recipe parallel default
 maxParallelRecipes = 5                 # global parallel cap, range 1..100
 showJeiMaxParallel = true              # show parallel info in JEI structure view
+showJeiFlexInputCopies = true          # repeat flex input slots up to max_types
 [network_link]                         # optional AE2 machine link settings
 outputInterval = 20                    # ticks between output transfers, 1..1200
 opBypass = true                        # operators can open/break linked machines
@@ -104,7 +105,7 @@ Path: `config/mm/controllers/<file>.json`.
 
 Fields: `type` required, currently `mm:machine`; `id` required base id; `name` required display name; `parallelProcessingDefault` optional boolean default `false`; controller `maxParallelRecipes` optional integer, `-1` means unspecified/fallback, non-negative values clamp up to `100`; `recipeSelectionMode` optional string: `default`, `avoid_same_recipe`, or `round_robin_input_item`; optional `workingSound`, `workingSoundInterval` (default 40 ticks), and `workingParticle` for working effects. The global common config value is separate and is ranged `1..100`.
 
-Controller screen controls include redstone mode (`IGNORED`, `WITH_REDSTONE`, `WITHOUT_REDSTONE`), recipe selection, parallel mode, rename, sound mute, and **Assemble**. Assemble chooses a structure and port tiers, then places blocks from player inventory at `assemblyBlocksPerTick` (default 2; 1..64). A comparator reports 0 when unformed/idle and 1..15 based on the furthest-running recipe's progress. The GUI also shows state, progress, tier, recipe inputs/outputs, and a port contents page.
+Controller screen controls include redstone mode (`IGNORED`, `WITH_REDSTONE`, `WITHOUT_REDSTONE`), recipe selection, parallel mode, rename, sound mute, and **Assemble**. Assemble chooses a structure and port tiers, then places blocks from player inventory at `assemblyBlocksPerTick` (default 2; 1..64). A comparator reports 0 when unformed/idle and 1..15 based on the furthest-running recipe's progress. The GUI also shows blocked recipe reasons, state, progress, tier, recipe inputs/outputs, and a port contents page. With a GeckoLib model, each player can toggle its animation or visibility per controller; the choice is saved.
 
 KubeJS startup equivalent:
 
@@ -232,6 +233,7 @@ Path: `data/<namespace>/mm/structures/<path>.json`.
   "controllerIds": "mm:tiny_furnace",
   "portsAnywhere": false,
   "maxParallelRecipes": -1,
+  "maxHelpers": 2,
   "layout": [
     [
       "III",
@@ -240,7 +242,7 @@ Path: `data/<namespace>/mm/structures/<path>.json`.
     ]
   ],
   "key": {
-    "A": { "block": "minecraft:bricks" },
+    "A": { "block": "minecraft:bricks", "allowHelper": true },
     "C": { "block": "mm:tiny_furnace" },
     "I": { "portType": "mm:item", "input": true },
     "O": { "portType": "mm:item", "input": false }
@@ -342,7 +344,7 @@ Weighted output chooses one option according to its positive integer weight; `{ 
 }
 ```
 
-`mm:input/count` counts matching input items without consuming them; `scale_by` on simple outputs multiplies item, fluid, energy, or Mekanism chemical amounts by that count. Flex mode uses `mm:input/flex`, `mm:input/flex_match`, and `mm:output/flex` to process multiple matching item kinds in one recipe. See [Flex Recipes and Counted Inputs](../current/process-recipes/flex-recipes/) for the full schema and KubeJS API.
+`mm:input/count` counts matching input items without consuming them; `scale_by` on simple outputs multiplies item, fluid, energy, or Mekanism chemical amounts by that count. Flex mode uses `mm:input/flex`, `mm:input/flex_match`, and `mm:output/flex` to process multiple matching item kinds in one recipe. With Mystical Agriculture installed, seeds for disabled crops remain eligible; `max_types` can repeat their JEI input slot up to nine times. See [Flex Recipes and Counted Inputs](../current/process-recipes/flex-recipes/) for the full schema and KubeJS API.
 
 `chance` defaults to `1.0` and is a probability from `0.0` to `1.0`. `per_tick` defaults to `false`; if true, the ingredient is consumed or produced during recipe ticks instead of only at completion. For item outputs, shorthand fields directly on the output entry may be accepted by the source, but the explicit `ingredient` object is recommended.
 
@@ -453,7 +455,7 @@ MMEvents.recipeFinished(event => {})
 
 Controllers, ports, and extra blocks are startup content. Structures, recipes, builder gallery edits, and recipe lifecycle events are server content. `recipeStarted` can be filtered by recipe id and cancelled; `recipeFinished` can be filtered by recipe id. Both event objects expose recipe/controller/structure ids, level, position, and controller/block references.
 
-Recipe selection modes: `default` uses normal scan order; `avoid_same_recipe` avoids immediately repeating the exact recipe when possible; `round_robin_input_item` prefers the least-recently-used consumed item input among runnable recipes, useful for sieve-like machines.
+Recipe selection modes: `default` uses normal scan order; `avoid_same_recipe` avoids immediately repeating the exact recipe when possible; `round_robin_input_item` prefers the least-recently-used consumed item input among runnable recipes, rotates selected flex kinds, and saves its history across reloads.
 
 Common builder method map:
 
@@ -462,7 +464,7 @@ controller: create(id), type(id), name(text), parallelProcessingDefault(bool), m
 port: create(id), name(text), controllerId(id) repeatable, config(portType, builder => ...)
 extra block: create(id), type(id), name(text)
 structure: create(id), name(text), controllerId(id) repeatable, maxParallelRecipes(int), layout(builder => ...)
-structure layout: layer([rows...]), key(char, object), portsAnywhere(bool)
+structure layout: layer([rows...]), key(char, object), portsAnywhere(bool), maxHelpers(int); set allowHelper: true on eligible non-port key objects
 process: create(id), structureId(id), structureIds(...ids), ticks(int), parallelProcessing(bool), input(object), output(object), dimension(id), biome(id/tag), time(day/night), weather(value), minY(y), maxY(y), redstone(value), minTier(t), maxTier(t)
 builderStructures: remove(id), removeNamespace(namespace), add(id, nbtResource)
 port config builders: item rows/columns/autoPush/slotCapacity (max 16384)/tierRank; fluid rows/columns/slotCapacity/autoPush/tierRank; energy capacity/maxReceive/maxExtract/autoPush/tierRank; kinetic stress; mana capacity; air volume/danger/critical; Mekanism chemical capacity/amount depending builder.
@@ -472,10 +474,11 @@ port config builders: item rows/columns/autoPush/slotCapacity (max 16384)/tierRa
 
 * Blueprint: stores a structure id in NBT and is used by structure-view/preview features. Blueprint item names include the structure name when available, for example `Coke Oven - Blueprint`.
 * Debug Tool: right-click a controller to generate a debug dump when `debugTool = true`.
-* Priority Setter: right-click in air cycles priority `0..10`; sneak-right-click air resets to `0`; sneak-right-click output port applies priority; input ports reject priority. Recipe output distribution tries higher-priority ports first for items, fluids, energy, and Mekanism chemicals. Auto-pushing output ports serve adjacent MM input ports by priority too.
+* Priority Setter: right-click in air cycles priority `0..10`; sneak-right-click air resets to `0`; sneak-right-click output port applies priority; input ports reject priority. Priorities persist across restarts and appear in Jade. Recipe output distribution tries higher-priority ports first for items, fluids, energy, and Mekanism chemicals. Auto-pushing output ports serve adjacent MM input ports by priority too.
 * Multiblock Saver: marks two corners and captures a structure region to JSON/JS-style output; source has safety checks including a 50,000-block capture limit and a limit on unique key characters.
-* Structure Builder (`mm:structure_builder`): Shift+use opens gallery/settings; right-click previews/builds; G anchors/releases a remote target; V (rebindable) or Shift+right-click twice dismantles. It uses FE and blocks, can bind to AE2 for inventory/auto-crafting, and also loads supported other-mod NBT structures. See [Structure Builder](../current/structure-builder/).
+* Structure Builder (`mm:structure_builder`): Shift+use opens gallery/settings; right-click previews/builds; G anchors/releases a remote target; F (default, rebindable) or Shift+right-click twice dismantles. Operators can configure helper blocks per structure in the admin tab. It uses FE and blocks, can bind to AE2 for inventory/auto-crafting, and also loads supported other-mod NBT structures. See [Structure Builder](../current/structure-builder/).
 * Input Gateway (`mm:input_gateway`): forwards supported resources to machine inputs; see [Ports](../current/ports/).
+* Pattern Port (`mm:pattern_port`): connects an AE2 Pattern Provider to a formed machine; see [Ports](../current/ports/#ae2-pattern-port).
 * Machine Network Linker / Machine Wrench: link a machine to AE2 and inspect or unlink ownership/network details.
 * Command: `/mm reform`, permission level 2. Scans loaded chunks around players, finds controller block entities, checks known structures, and reforms matching controllers. Useful after structure edits or migrations.
 
