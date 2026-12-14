@@ -7,11 +7,11 @@ title: "Version and Dependencies"
 
 Values below were read from the upstream source.
 
-The feature documentation was checked against upstream source commit `3129e01c`, release `0.1.36.4`. Since the wiki's previous `0.1.35.8` source pin, the reviewed releases include flex display and cost fixes, the energy overflow fix, per-player GeckoLib animation controls, the final `max_types` JEI display, the Structure Builder gallery path migration, safer recipe pauses and output preflight, persistent output priorities, the AE2 Pattern Port, server performance optimizations, controller blocker reasons, disabled Mystical Agriculture seeds in JEI, Structure Builder helper rules, and the dismantle key's new `F` default. Release `0.1.36.4` also fixes shader-pack structure previews and refreshes the bundled Crazy AE2/Insane AE2 structure files.
+The feature documentation was checked against upstream source commit `776a3e0a`, release `0.1.36.9`. Since release `0.1.36.4`, the reviewed changes add movable and optional port slots; update the Structure Builder with an ME-aware materials view, automatic builds after successful auto-crafting, adjustable Mekanism structures, and datapack-defined structure variants; and fix Round Robin selection for NBT-bearing inputs. JEI tooltip/count display fixes and the release-build workflow were also reviewed. Earlier reviewed changes include flex display and cost fixes, the energy overflow fix, per-player GeckoLib animation controls, the Structure Builder gallery path migration, safer recipe pauses and output preflight, persistent output priorities, the AE2 Pattern Port, server performance optimizations, controller blocker reasons, disabled Mystical Agriculture seeds in JEI, Structure Builder helper rules, and the dismantle key's `F` default.
 
 | Property | Value |
 |---|---|
-| `mod_version` | `3-1.20.1-0.1.36.4` |
+| `mod_version` | `3-1.20.1-0.1.36.9` |
 | `mc_version` | `1.20.1` |
 | `jei_version` | `15.49.0.188` |
 | `mekanism_version` | `1.20.1-10.4.16.80` |

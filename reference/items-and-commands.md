@@ -42,7 +42,7 @@ The Pattern Port is `mm:pattern_port`. It connects an AE2 Pattern Provider to a 
 
 ## Structure Builder
 
-The Structure Builder is `mm:structure_builder`. Shift+use opens its gallery and settings. Right-click previews/builds; Shift+right-click twice or hold the rebindable dismantle key (F by default) to dismantle. Press the rebindable anchor key (G by default) to save/release a remote placement target. See [Structure Builder](../current/structure-builder/) for placement, ME integration, energy, and supported `.nbt` structures.
+The Structure Builder is `mm:structure_builder`. Shift+use opens its gallery and settings. Right-click previews/builds; Shift+right-click twice or hold the rebindable dismantle key (F by default) to dismantle. Press the rebindable anchor key (G by default) to save/release a remote placement target. With AE2 auto-crafting enabled, one click queues missing materials and resumes the build at its saved target when crafting succeeds. See [Structure Builder](../current/structure-builder/) for placement, ME integration, energy, and supported `.nbt` structures.
 
 ## Network Linker and Machine Wrench
 

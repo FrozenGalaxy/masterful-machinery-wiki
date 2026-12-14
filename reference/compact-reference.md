@@ -36,6 +36,7 @@ Dense one-page reference for Masterful Machinery on **Minecraft 1.20.1 Forge**. 
 <datapack>/data/<namespace>/mm/structures/<path>.json  # structure id <namespace>:<path>
 <datapack>/data/<namespace>/mm/processes/<path>.json   # recipe id <namespace>:<path>
 <datapack>/data/<namespace>/structure_builder/structures/<path>.nbt  # Structure Builder gallery
+<datapack>/data/<namespace>/structure_builder/variants/<path>.json   # Structure Builder block variants
 ```
 
 The builder no longer reads the old `mm_builder_structures/`, `mbtool_structures/`, or `spatial_structures/` NBT paths; move those files to `structure_builder/structures/`. `working_effects.json` lives at `config/mm/working_effects.json`, beside the generated-definition folders.
@@ -267,6 +268,8 @@ Structure key requirement forms:
 
 Specific port matching uses the base port id plus `input`, for example `{ "port": "mm:item_port", "input": true }`; do not normally write `{ "port": "mm:item_port_input" }`. `port` requires a specific port id. `portType` allows any port of a type. `input` may be omitted to accept input or output. `minTier` defaults to `1`; `maxTier` defaults to effectively unlimited; the matched port's config `tierRank` is used. `portsAnywhere: true` lets port/portType pieces match any candidate port positions, still requiring unique matched positions.
 
+Port keys can set `minPorts` and `maxPorts`; a non-port key with `allowPort: true` marks a position where a matching port may stand. A port key's `replaceWith` names the non-port key that fills a drawn port position when the port is omitted. A negative `maxPorts` means no upper limit. See [Structure Requirements](../current/structures/structure-requirements/) for defaults and examples.
+
 KubeJS server equivalent:
 
 ```js
@@ -455,7 +458,7 @@ MMEvents.recipeFinished(event => {})
 
 Controllers, ports, and extra blocks are startup content. Structures, recipes, builder gallery edits, and recipe lifecycle events are server content. `recipeStarted` can be filtered by recipe id and cancelled; `recipeFinished` can be filtered by recipe id. Both event objects expose recipe/controller/structure ids, level, position, and controller/block references.
 
-Recipe selection modes: `default` uses normal scan order; `avoid_same_recipe` avoids immediately repeating the exact recipe when possible; `round_robin_input_item` prefers the least-recently-used consumed item input among runnable recipes, rotates selected flex kinds, and saves its history across reloads.
+Recipe selection modes: `default` uses normal scan order; `avoid_same_recipe` avoids immediately repeating the exact recipe when possible; `round_robin_input_item` prefers the least-recently-used consumed item input among runnable recipes, treats NBT variants as separate inputs, rotates selected flex kinds, and saves its history across reloads. A recipe with no per-stack candidate key still remains eligible.
 
 Common builder method map:
 
@@ -464,7 +467,7 @@ controller: create(id), type(id), name(text), parallelProcessingDefault(bool), m
 port: create(id), name(text), controllerId(id) repeatable, config(portType, builder => ...)
 extra block: create(id), type(id), name(text)
 structure: create(id), name(text), controllerId(id) repeatable, maxParallelRecipes(int), layout(builder => ...)
-structure layout: layer([rows...]), key(char, object), portsAnywhere(bool), maxHelpers(int); set allowHelper: true on eligible non-port key objects
+structure layout: layer([rows...]), key(char, object), portsAnywhere(bool), maxHelpers(int); structure keys may use allowHelper, allowPort, minPorts, maxPorts, and replaceWith where applicable
 process: create(id), structureId(id), structureIds(...ids), ticks(int), parallelProcessing(bool), input(object), output(object), dimension(id), biome(id/tag), time(day/night), weather(value), minY(y), maxY(y), redstone(value), minTier(t), maxTier(t)
 builderStructures: remove(id), removeNamespace(namespace), add(id, nbtResource)
 port config builders: item rows/columns/autoPush/slotCapacity (max 16384)/tierRank; fluid rows/columns/slotCapacity/autoPush/tierRank; energy capacity/maxReceive/maxExtract/autoPush/tierRank; kinetic stress; mana capacity; air volume/danger/critical; Mekanism chemical capacity/amount depending builder.
@@ -476,7 +479,7 @@ port config builders: item rows/columns/autoPush/slotCapacity (max 16384)/tierRa
 * Debug Tool: right-click a controller to generate a debug dump when `debugTool = true`.
 * Priority Setter: right-click in air cycles priority `0..10`; sneak-right-click air resets to `0`; sneak-right-click output port applies priority; input ports reject priority. Priorities persist across restarts and appear in Jade. Recipe output distribution tries higher-priority ports first for items, fluids, energy, and Mekanism chemicals. Auto-pushing output ports serve adjacent MM input ports by priority too.
 * Multiblock Saver: marks two corners and captures a structure region to JSON/JS-style output; source has safety checks including a 50,000-block capture limit and a limit on unique key characters.
-* Structure Builder (`mm:structure_builder`): Shift+use opens gallery/settings; right-click previews/builds; G anchors/releases a remote target; F (default, rebindable) or Shift+right-click twice dismantles. Operators can configure helper blocks per structure in the admin tab. It uses FE and blocks, can bind to AE2 for inventory/auto-crafting, and also loads supported other-mod NBT structures. See [Structure Builder](../current/structure-builder/).
+* Structure Builder (`mm:structure_builder`): Shift+use opens the gallery; right-click previews/builds; G anchors/releases a remote target; F (default, rebindable) or Shift+right-click twice dismantles. Operators can configure helper blocks per structure in the admin tab. It uses FE and blocks, can bind to AE2 for material stock and auto-crafting, and also loads supported other-mod NBT structures. With auto-crafting, one click queues missing materials and resumes the anchored build after successful crafts. See [Structure Builder](../current/structure-builder/).
 * Input Gateway (`mm:input_gateway`): forwards supported resources to machine inputs; see [Ports](../current/ports/).
 * Pattern Port (`mm:pattern_port`): connects an AE2 Pattern Provider to a formed machine; see [Ports](../current/ports/#ae2-pattern-port).
 * Machine Network Linker / Machine Wrench: link a machine to AE2 and inspect or unlink ownership/network details.

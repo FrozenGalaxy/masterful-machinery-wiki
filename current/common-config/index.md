@@ -58,7 +58,7 @@ These settings are in the `[network_link]` and `[tool]` sections of `mm-common.t
 | `tool.buildBlocksPerTick` | `2` | Blocks placed per tick in sequential or layer mode. Range `1..1024`. |
 | `tool.buildMode` | `SEQUENTIAL` | Placement mode: `SEQUENTIAL`, `LAYER_BY_LAYER`, or `INSTANT`. |
 
-Operators can edit server settings in-game through the Structure Builder config tab. See [Structure Builder](../structure-builder/) for how placement modes interact with the per-tool instant option.
+Operators can edit server settings in-game through the Structure Builder config tab. The per-tool **Instant build & dismantle** option makes builds and dismantles one tick when the effective server mode is sequential; an explicit server mode takes precedence. See [Structure Builder](../structure-builder/) for placement behavior.
 
 ## 1.20.1 options
 

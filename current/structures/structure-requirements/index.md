@@ -47,6 +47,39 @@ Add `"anywhere": true` to let this port requirement match any candidate port pos
 
 This matches an item port in the selected tier range. `input` is optional. Tier bounds are optional; the defaults are tier `1` and no upper limit. A port's tier rank comes from its config. `"anywhere": true` applies the same flexible-position behavior as for a specific port.
 
+## Movable or optional ports
+
+Mark any non-port key with `"allowPort": true` to make its layout positions slots where matching structure ports may be placed. The port key's own type, direction, tier, and other requirements still apply. If a port moves onto one of these slots, its original port position must contain a block accepted by an `allowPort` key.
+
+Use `"minPorts"` and `"maxPorts"` on a `port` or `portType` key to set how many matching ports the structure takes:
+
+```json
+{
+  "layout": [["IICGG"]],
+  "key": {
+    "I": {
+      "portType": "mm:item",
+      "input": true,
+      "minPorts": 1,
+      "maxPorts": 3
+    },
+    "C": { "block": "mm:my_controller" },
+    "G": { "block": "minecraft:glass", "allowPort": true }
+  }
+}
+```
+
+In this example, the structure accepts one to three item input ports. An item port may take a `G` position, while the block accepted by `G` fills any `I` position left empty. `minPorts` defaults to the number of ports drawn in the layout, or `0` when the port key has a valid `"replaceWith"` value. `maxPorts` defaults to the drawn count, but never below the minimum. A negative `maxPorts` means no upper limit.
+
+A port key's `"replaceWith"` names a one-character, non-port key in the same structure. Its block fills each drawn position where that port is omitted. This makes the port optional without needing an `allowPort` slot:
+
+```json
+"F": { "portType": "mm:fluid", "input": true, "replaceWith": "B" },
+"B": { "block": "minecraft:iron_block" }
+```
+
+Here, every `F` position without a fluid input must contain an iron block. Set `minPorts` if at least one of these ports must be present. Port slot behavior is enabled when the structure has an `allowPort` key or a valid `replaceWith` key.
+
 ## Block tag
 
 ```json

@@ -54,7 +54,7 @@ The color fields also have KubeJS builder methods with matching names. They over
 |---|---|
 | `default` | Normal rotating recipe scan order. |
 | `avoid_same_recipe` | Prefer another runnable recipe instead of starting the exact same recipe as last time. Falls back if only the same recipe can run. |
-| `round_robin_input_item` | Prefer the least-recently-used consumed item input among all currently runnable recipes. Falls back if only one input item type can run. |
+| `round_robin_input_item` | Prefer the least-recently-used consumed item input among all currently runnable recipes. NBT-bearing variants count separately; a recipe with no per-stack candidate key for its primary input is still eligible. Falls back if only one input item type can run. |
 
 `round_robin_input_item` is intended for sieve/washer/recycler-style machines where several input items share one input port and should be processed fairly.
 
@@ -211,8 +211,11 @@ A key entry is identified by the field it contains:
 | `stateList` | Require one of the named block states from `stateLists`. Optional `nameTranslationKey`. |
 | `properties` | Modifier array for blockstate properties, used together with a base piece. |
 | `allowHelper` | Optional boolean; on a non-port key, allows an Input Gateway or Pattern Port to stand in for that structure block. Defaults to `false`. |
+| `allowPort` | Optional boolean; on a non-port key, lets a matching structure port occupy this position. Defaults to `false`. |
+| `minPorts` / `maxPorts` | Optional integers on a port key; minimum and maximum matching ports the structure takes. The minimum defaults to the drawn count, or `0` with a valid `replaceWith`; the maximum defaults to the drawn count but not below the minimum. A negative `maxPorts` means no upper limit. |
+| `replaceWith` | Optional one-character key on a port key; the non-port key whose block fills each drawn position where that port is omitted. When valid, `minPorts` defaults to `0`. |
 
-Helpers never replace port requirements. Operators can override the allowed key characters and `maxHelpers` per structure in the Structure Builder's **Categories (Admin)** tab; a saved rule replaces these data-pack values. See [Structure Requirements](../current/structures/structure-requirements/) for placement details.
+Helpers never replace port requirements. Port slots activate when a structure has an `allowPort` key or a valid `replaceWith` value. Operators can override the allowed helper key characters and `maxHelpers` per structure in the Structure Builder's **Categories (Admin)** tab; a saved rule replaces the helper data-pack values. See [Structure Requirements](../current/structures/structure-requirements/) for port slot and helper placement details.
 
 
 For exact port matching, use the base port id plus the `input` flag:

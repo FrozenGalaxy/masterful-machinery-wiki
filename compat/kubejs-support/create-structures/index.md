@@ -54,11 +54,22 @@ MMEvents.createStructures(event => {
 | `controllerId(id)` | Full generated controller id, for example `mm:coke_oven`. Can be called more than once. |
 | `maxParallelRecipes(int)` | Optional structure-level cap. `-1` means no structure override. |
 | `geoModel(value)` | Optional GeckoLib model object for this structure, or `'none'` to suppress the controller model. |
-| `layout(builder => ...)` | Layout builder containing `layer`, `key`, `portsAnywhere`, and `maxHelpers`. |
+| `layout(builder => ...)` | Layout builder containing `layer`, `key`, `portsAnywhere`, and `maxHelpers`. Port slot fields go on the key objects passed to `key`. |
 | `layout.maxHelpers(int)` | Maximum Input Gateway or Pattern Port blocks that may replace allowed non-port structure keys. `-1` means no limit. |
 
 `layer(...)` is added to the builder in a way that preserves top/bottom ordering after build. When in doubt, verify in-game with JEI/blueprint/debug output.
 
 Set `allowHelper: true` on an eligible key object to permit a gateway or Pattern Port to stand in for that block. See [Structure Requirements](../../../current/structures/structure-requirements/) for the JSON field and operator override behavior.
+
+Movable and optional port fields are also passed through the `key` object:
+
+```js
+l.key('G', { block: 'minecraft:glass', allowPort: true })
+l.key('I', { portType: 'mm:item', input: true, minPorts: 1, maxPorts: 3 })
+l.key('F', { portType: 'mm:fluid', input: true, replaceWith: 'B' })
+l.key('B', { block: 'minecraft:iron_block' })
+```
+
+`allowPort` marks positions where a matching port can be placed. `minPorts` and `maxPorts` set the number of matching ports the structure takes; a negative maximum means no limit. `replaceWith` names the non-port key whose block fills a port position that is left empty; a valid replacement makes the minimum default to zero. See [Structure Requirements](../../../current/structures/structure-requirements/) for count defaults and layout behavior.
 
 See [GeckoLib Machine Models](../../../current/geckolib-models/) for model fields and asset paths.

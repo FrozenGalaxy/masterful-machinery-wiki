@@ -89,7 +89,7 @@ Controllers normally scan matching recipes in their existing order. For machines
 | `avoid_same_recipe` | Prefer not to start the exact same recipe twice in a row when another runnable recipe exists. |
 | `round_robin_input_item` | Prefer the least-recently-used consumed item input among currently runnable recipes. Useful for machines where gravel/sand/dust-style inputs should be kept balanced. |
 
-`round_robin_input_item` falls back to any runnable recipe if only one input type is available, so it should not stall a machine just because the next preferred input is missing. It also rotates selected kinds inside flex recipes; see [Flex Recipes](../process-recipes/flex-recipes/) for how reusable inputs and `max_types` behave.
+`round_robin_input_item` uses a runnable recipe when only one input type is available. It handles NBT-bearing item variants as separate inputs, and a recipe still gets selected when the controller has no per-stack candidate key for its primary input. It also rotates selected kinds inside flex recipes; see [Flex Recipes](../process-recipes/flex-recipes/) for how reusable inputs and `max_types` behave.
 
 ## Redstone control and comparator output
 

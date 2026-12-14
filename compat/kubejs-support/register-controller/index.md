@@ -102,6 +102,8 @@ Supported values:
 | `avoid_same_recipe` | You only want to avoid starting the exact same recipe back-to-back. |
 | `round_robin_input_item` | You want the controller to prefer the least-recently-used consumed item input among currently runnable recipes. This is good for sieve-like machines with several input types in one input port. |
 
+This mode also distinguishes NBT-bearing item variants. If it cannot build a per-stack candidate key for a recipe's primary input, it still leaves that recipe eligible to run. See [Controllers](../../../current/controllers/) for the behavior in more detail.
+
 Mode strings are forgiving: hyphens/spaces are normalized to underscores, and unknown values fall back to `default`.
 
 > **Important:** Startup-generated controllers, ports, and extra blocks use bare ids in `event.create(...)`. Structures and process recipes are datapack/resource ids and should be namespaced.
